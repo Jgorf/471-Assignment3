@@ -30,11 +30,14 @@ body {
 
 #container {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
     gap: 22px;
 }
 
+#plot-1 {
+    grid-column: 1;
+}
 
 .plot {
     min-width: 0;
@@ -42,6 +45,18 @@ body {
     border: 1px solid #d9e0e7;
     border-radius: 8px;
     background: white;
+}
+
+#plot-2 {
+    grid-column: 1 / -1;
+}
+
+.plot p {
+    text-align: center;
+}
+
+#plot-3 {
+    grid-column: 2;
 }
 
 #plot-2 .plot-vis {

@@ -141,7 +141,7 @@ d3.csv("../data/climate_change.csv").then(data => {
 
     // Legend
     const tempLegend = tempSvg.append("g")
-        .attr("transform", `translate(${margin.left},28)`);
+        .attr("transform", `translate(${(width - 420) / 2},28)`);
 
     tempLegend.append("line")
         .attr("x2", 25)
@@ -475,7 +475,7 @@ d3.csv("../data/climate_change.csv").then(data => {
 
     // Legend
     const iceLegend = iceSvg.append("g")
-        .attr("transform", `translate(${margin.left},28)`);
+        .attr("transform", `translate(${(width - 275) / 2},28)`);
 
     const legendData = [
         { name: "Greenland", color: colors.greenland },
