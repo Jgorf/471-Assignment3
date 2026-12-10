@@ -3,28 +3,98 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Assignment 3</title>
+    <title>Assignment 3 - Why Are Sea Levels Rising?</title>
     <link rel="stylesheet" href="../css/styles.css">
 </head>
+
 <body>
-    <h1>Assignment 3</h1>
+
+    <header class="page-header">
+        <h1>Why Are Sea Levels Rising?</h1>
+        <p>
+            Exploring the relationship between rising global temperatures,
+            melting ice sheets, and increasing sea levels.
+        </p>
+    </header>
 
     <main id="container">
-        <section class="plot">
-            <h2>Plot 1</h2>
-            <div class="plot-vis"></div>
+
+        <section class="plot" id="plot-1">
+            <h2>1. Global Temperature Anomaly</h2>
+            <div class="plot-vis" id="temperature-chart"></div>
         </section>
-        <section class="plot">
-            <h2>Plot 2</h2>
-            <div class="plot-vis"></div>
+
+        <section class="plot" id="plot-2">
+
+            <h2>Ice-Sheet Mass Loss</h2>
+
+            <p class="plot-description">
+                Greenland and Antarctica have lost substantial amounts
+                of ice since 1979. This stacked area chart shows the
+                cumulative mass lost by each ice sheet over time.
+            </p>
+
+            <div class="plot-vis" id="ice-loss-chart"></div>
+
+            <p class="chart-source">
+                Sources:
+                <a href="https://ramadda.data.bas.ac.uk/repository/entry/show?entryid=synth:128c5e33-5224-4197-82f0-19dcc95b80a0:L2ltYmllM19ncmVlbmxhbmRfR3RfcGFydGl0aW9uZWQuY3N2"
+                   target="_blank">
+                    Greenland IMBIE data
+                </a>
+                and
+                <a href="https://ramadda.data.bas.ac.uk/repository/entry/show?entryid=synth:128c5e33-5224-4197-82f0-19dcc95b80a0:L2ltYmllM19hbnRhcmN0aWNhX0d0X3BhcnRpdGlvbmVkLmNzdg=="
+                   target="_blank">
+                    Antarctica IMBIE data
+                </a>.
+            </p>
+
+            <p class="chart-info">
+                The ice-loss data begins in 1979. Values represent
+                cumulative mass loss relative to that baseline and
+                are measured in gigatonnes (Gt).
+            </p>
+
         </section>
-        <section class="plot">
-            <h2>Plot 3</h2>
-            <div class="plot-vis"></div>
+
+        <section class="plot" id="plot-3">
+
+            <h2>Global Sea-Level Rise</h2>
+
+            <p class="plot-description">
+                As land-based ice melts and ocean water expands,
+                global sea levels rise. This chart shows the change
+                in global sea level relative to 1979.
+            </p>
+
+            <div class="plot-vis" id="sea-level-chart"></div>
+
+            <p class="chart-source">
+                Source:
+                <a href="https://ourworldindata.org/grapher/sea-level"
+                   target="_blank">
+                    Our World in Data - Sea Level
+                </a>.
+            </p>
+
+            <p class="chart-info">
+                Sea-level change is measured in millimeters (mm)
+                relative to 1979.
+            </p>
+
         </section>
+
     </main>
+
+    <!-- Data limitations -->
+    <section class="data-limitations">
+
+        <h2>Understanding the Data and Its Limitations</h2>
+
+    </section>
 
     <script src="https://d3js.org/d3.v7.min.js"></script>
     <script src="../js/script.js"></script>
+
 </body>
 </html>
