@@ -398,6 +398,9 @@ d3.csv("../data/climate_change.csv").then(data => {
             }
         });
 
+    // Add window.highlightTemperatureYear(year) and window.clearTemperatureHighlight() to 
+    // let Chart 3 highlight/clear the matching year on Chart 1
+
     // Allows chart 1 to highlight a year in chart 3
     window.highlightSeaLevelYear = function(year) {
 
