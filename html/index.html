@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,13 +16,59 @@
             Exploring the relationship between rising global temperatures,
             melting ice sheets, and increasing sea levels.
         </p>
+
+        <h3>Explore the Changes Over Time</h3>
+        <p>
+            Use the timeline slider or press play to explore how global
+            temperatures and sea levels have changed from 1979 to 2020.
+            Notice how both show an overall upward trend despite
+            fluctuations from year to year.
+        </p>
+        <div class="timeline-controls">
+            <button id="play-button">▶ Play</button>
+
+            <div class="timeline-slider">
+                <input type="range" id="year" min="1979" max="2020" step="1" value="2020" aria-label="Timeline year">
+
+                <div class="timeline-labels">
+                    <span>1979</span>
+                    <span>1990</span>
+                    <span>2000</span>
+                    <span>2010</span>
+                    <span>2020</span>
+                </div>
+            </div>
+
+            <span id="year-value">2020</span>
+        </div>
     </header>
 
     <main id="container">
 
         <section class="plot" id="plot-1">
-            <h2>1. Global Temperature Anomaly</h2>
+
+            <h2>Rising Global Temperatures</h2>
+
+            <p class="plot-description">
+                Global temperature anomalies show an overall 
+                increase from 1979 to 2020. Despite fluctuations from year to year, 
+                the long-term trend shows that the planet is warming.
+            </p>
+
             <div class="plot-vis" id="temperature-chart"></div>
+
+            <p class="chart-source">
+                Source:
+                <a href="https://ourworldindata.org/grapher/climate-change?country=%7EOWID_WRL&metric=temperature_anomaly&long_run_series=na" target="_blank">
+                    Our World in Data - Annual Temperature Anomaly
+                </a>.
+            </p>
+
+            <p class="chart-info">
+                A temperature anomaly measures how much warmer or cooler temperatures are compared 
+                to a historical average. This dataset uses the 1861–1890 average as its baseline.
+            </p>
+
         </section>
 
         <section class="plot" id="plot-2">
@@ -39,12 +86,12 @@
             <p class="chart-source">
                 Sources:
                 <a href="https://ramadda.data.bas.ac.uk/repository/entry/show?entryid=synth:128c5e33-5224-4197-82f0-19dcc95b80a0:L2ltYmllM19ncmVlbmxhbmRfR3RfcGFydGl0aW9uZWQuY3N2"
-                   target="_blank">
+                    target="_blank">
                     Greenland IMBIE data
                 </a>
                 and
                 <a href="https://ramadda.data.bas.ac.uk/repository/entry/show?entryid=synth:128c5e33-5224-4197-82f0-19dcc95b80a0:L2ltYmllM19hbnRhcmN0aWNhX0d0X3BhcnRpdGlvbmVkLmNzdg=="
-                   target="_blank">
+                    target="_blank">
                     Antarctica IMBIE data
                 </a>.
             </p>
@@ -71,8 +118,7 @@
 
             <p class="chart-source">
                 Source:
-                <a href="https://ourworldindata.org/grapher/sea-level"
-                   target="_blank">
+                <a href="https://ourworldindata.org/grapher/sea-level" target="_blank">
                     Our World in Data - Sea Level
                 </a>.
             </p>
@@ -97,4 +143,5 @@
     <script src="../js/script.js"></script>
 
 </body>
+
 </html>
