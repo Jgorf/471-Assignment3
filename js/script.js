@@ -644,6 +644,30 @@ d3.csv("../data/climate_change.csv").then(data => {
         .attr("r", 3)
         .attr("fill", colors.seaLevel);
 
+    // Calculate linear regression
+    const meanSeaYear = d3.mean(data, d => d.year);
+    const meanSeaLevel = d3.mean(data, d => d.seaLevel);
+
+    const seaSlope = d3.sum(data, d =>
+        (d.year - meanSeaYear) * (d.seaLevel - meanSeaLevel)
+    ) / d3.sum(data, d =>
+        Math.pow(d.year - meanSeaYear, 2)
+    );
+
+    const seaIntercept = meanSeaLevel - seaSlope * meanSeaYear;
+
+    // Long-term trend line
+    seaChart.append("path")
+        .datum(data)
+        .attr("fill", "none")
+        .attr("stroke", "#555")
+        .attr("stroke-width", 2)
+        .attr("stroke-dasharray", "6,5")
+        .attr("d", d3.line()
+            .x(d => seaX(d.year))
+            .y(d => seaY(seaSlope * d.year + seaIntercept))
+        );
+
     // X axis
     seaChart.append("g")
         .attr("class", "axis")
@@ -678,6 +702,34 @@ d3.csv("../data/climate_change.csv").then(data => {
         .attr("y", -65)
         .attr("text-anchor", "middle")
         .text("Sea-level change (mm)");
+
+    // Legend
+    const seaLegend = seaSvg.append("g")
+        .attr("transform", `translate(${(width - 420) / 2},28)`);
+
+    seaLegend.append("line")
+        .attr("x2", 25)
+        .attr("stroke", colors.seaLevel)
+        .attr("stroke-width", 3);
+
+    seaLegend.append("text")
+        .attr("x", 35)
+        .attr("y", 5)
+        .attr("class", "legend-label")
+        .text("Annual sea-level change");
+
+    seaLegend.append("line")
+        .attr("x1", 280)
+        .attr("x2", 305)
+        .attr("stroke", "#555")
+        .attr("stroke-width", 2)
+        .attr("stroke-dasharray", "6,5");
+
+    seaLegend.append("text")
+        .attr("x", 315)
+        .attr("y", 5)
+        .attr("class", "legend-label")
+        .text("Long-term trend");
 
     // Endpoint annotation
     const lastSea = data[data.length - 1];
