@@ -632,7 +632,7 @@ d3.csv("data/climate_change.csv").then(data => {
         .datum(data)
         .attr("fill", "none")
         .attr("stroke", colors.seaLevel)
-        .attr("stroke-width", 3.5)
+        .attr("stroke-width", 3)
         .attr("d", seaLine);
 
     // Data points
@@ -738,7 +738,7 @@ d3.csv("data/climate_change.csv").then(data => {
     const seaEndpoint = seaChart.append("circle")
         .attr("cx", seaX(lastSea.year))
         .attr("cy", seaY(lastSea.seaLevel))
-        .attr("r", 5)
+        .attr("r", 3)
         .attr("fill", colors.seaLevel);
 
     const seaAnnotation = seaChart.append("text")
