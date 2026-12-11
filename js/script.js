@@ -13,7 +13,7 @@ const colors = {
     temperature: "#b93333",
 };
 
-d3.csv("../data/climate_change.csv").then(data => {
+d3.csv("data/climate_change.csv").then(data => {
 
     // Prepare the data
     data = data.map(d => ({
@@ -657,7 +657,7 @@ d3.csv("../data/climate_change.csv").then(data => {
     const seaIntercept = meanSeaLevel - seaSlope * meanSeaYear;
 
     // Long-term trend line
-    seaChart.append("path")
+    const seaTrend = seaChart.append("path")
         .datum(data)
         .attr("fill", "none")
         .attr("stroke", "#555")
@@ -851,6 +851,14 @@ d3.csv("../data/climate_change.csv").then(data => {
         seaPoints.style("display", d =>
             d.year <= targetYear ? null : "none"
         );
+
+        // Update trend line to match the years currently shown
+        seaTrend
+            .datum(currentData)
+            .attr("d", d3.line()
+                .x(d => seaX(d.year))
+                .y(d => seaY(seaSlope * d.year + seaIntercept))
+            );
 
         // Update endpoint circle
         seaEndpoint
