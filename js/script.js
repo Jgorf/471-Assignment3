@@ -234,6 +234,7 @@ d3.csv("data/climate_change.csv").then(data => {
         .attr("width", plotWidth)
         .attr("height", plotHeight)
         .on("mousemove", function (event) {
+            if (playing) return;
 
             const [mouseX] = d3.pointer(event, this);
             const year = Math.round(tempX.invert(mouseX));
@@ -716,7 +717,7 @@ d3.csv("data/climate_change.csv").then(data => {
         .attr("x", 35)
         .attr("y", 5)
         .attr("class", "legend-label")
-        .text("Annual sea-level change");
+        .text("Sea level change since 1979");
 
     seaLegend.append("line")
         .attr("x1", 280)
@@ -764,12 +765,21 @@ d3.csv("data/climate_change.csv").then(data => {
         .attr("y2", plotHeight)
         .style("display", "none");
 
+    // Highlighted data point
+    const seaFocusPoint = seaChart.append("circle")
+        .attr("r", 6)
+        .attr("fill", colors.seaLevel)
+        .attr("stroke", "white")
+        .attr("stroke-width", 2)
+        .style("display", "none");
+
     // Hover interaction
     seaChart.append("rect")
         .attr("class", "interaction-overlay")
         .attr("width", plotWidth)
         .attr("height", plotHeight)
         .on("mousemove", function (event) {
+            if (playing) return;
 
             // viewBox units, used for the scales and focus line
             const [mouseX] = d3.pointer(event, this);
@@ -779,16 +789,13 @@ d3.csv("data/climate_change.csv").then(data => {
             const d = data[index];
 
             if (!d || d.year > targetYear) {
-                seaFocus.style("display", "none");
+                window.clearSeaLevelHighlight();
                 seaTooltip.style("display", "none");
                 window.clearTemperatureHighlight();
                 return;
             }
 
-            seaFocus
-                .style("display", null)
-                .attr("x1", seaX(d.year))
-                .attr("x2", seaX(d.year));
+            window.highlightSeaLevelYear(d.year);
 
             // CSS pixels relative to the chart container, used for the tooltip
             const [tipX, tipY] = d3.pointer(event, seaTooltip.node().parentNode);
@@ -810,7 +817,7 @@ d3.csv("data/climate_change.csv").then(data => {
         })
         .on("mouseleave", function () {
 
-            seaFocus.style("display", "none");
+            window.clearSeaLevelHighlight();
             seaTooltip.style("display", "none");
 
             // Clear the corresponding highlight in chart 1 if connected
@@ -826,17 +833,27 @@ d3.csv("data/climate_change.csv").then(data => {
     window.highlightSeaLevelYear = function (year) {
         const d = data.find(d => d.year === +year);
 
-        if (!d) return;
+        if (!d || d.year > targetYear) {
+            window.clearSeaLevelHighlight();
+            return;
+        }
 
         seaFocus
             .style("display", null)
             .attr("x1", seaX(d.year))
             .attr("x2", seaX(d.year));
+
+        seaFocusPoint
+            .style("display", null)
+            .attr("cx", seaX(d.year))
+            .attr("cy", seaY(d.seaLevel));
     };
 
     window.clearSeaLevelHighlight = function () {
         seaFocus.style("display", "none");
+        seaFocusPoint.style("display", "none");
     };
+
     // Update sea-level chart based on selected year
     function updateSeaLevel() {
         const currentData = data.filter(d => d.year <= targetYear);
@@ -876,7 +893,7 @@ d3.csv("data/climate_change.csv").then(data => {
             .attr("y", seaY(last.seaLevel) + 12)
             .text(last.year);
 
-        seaFocus.style("display", "none");
+        window.clearSeaLevelHighlight();
         seaTooltip.style("display", "none");
     }
     // Initialize timeline

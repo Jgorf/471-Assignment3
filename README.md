@@ -3,7 +3,7 @@
 ## Project description
 
 This interactive visualization helps a general audience explore how global
-temperature, ice-sheet mass loss, and sea level have changed over time and the effect
+temperature, ice sheet mass loss, and sea level have changed over time and the effect
 of these changes. Climate data can be difficult to interpret when presented in separate charts 
 and tables, so the project brings these related measures together to make their long-term patterns 
 easier to compare. The visualizations cover 1979–2020.
@@ -21,7 +21,8 @@ easier to compare. The visualizations cover 1979–2020.
 Use the year slider or play control to animate the temperature and sea-level
 charts through time. Hover over the charts to inspect values; hovering between
 the temperature and sea-level charts also highlights the matching year in the
-other chart.
+other chart. Hovering is disabled on the temperature and sea-level charts during 
+playback.  
 
 ## Data
 
